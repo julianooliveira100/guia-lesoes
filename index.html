@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Por Que Você Continua Se Machucando — Guia Científico</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:      #0d0d0d;
+  --paper:    #f5f0e8;
+  --cream:    #ede8dc;
+  --red:      #c0392b;
+  --red-soft: #f9e8e6;
+  --amber:    #d68910;
+  --amber-soft:#fef9e7;
+  --green:    #1a7a4a;
+  --green-soft:#e8f5ee;
+  --blue:     #1a3d6b;
+  --blue-soft:#e8eef7;
+  --rule:     #c8bfaa;
+  --muted:    #6b6357;
+  --cite:     #8b5e3c;
+}
+
+- { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+font-family: ‘Libre Baskerville’, Georgia, serif;
+background: var(–paper);
+color: var(–ink);
+font-size: 16px;
+line-height: 1.75;
+-webkit-font-smoothing: antialiased;
+}
+
+/* ── MASTHEAD ── */
+.masthead {
+background: var(–ink);
+padding: 0;
+position: relative;
+overflow: hidden;
+}
+.masthead-inner {
+max-width: 780px;
+margin: 0 auto;
+padding: 52px 24px 44px;
+position: relative;
+z-index: 2;
+}
+.masthead::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: repeating-linear-gradient(
+0deg,
+transparent,
+transparent 39px,
+rgba(255,255,255,0.03) 39px,
+rgba(255,255,255,0.03) 40px
+);
+}
+.issue-line {
+display: flex;
+align-items: center;
+gap: 16px;
+margin-bottom: 28px;
+}
+.issue-tag {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 10px;
+font-weight: 600;
+letter-spacing: 2.5px;
+text-transform: uppercase;
+color: var(–amber);
+border: 1px solid var(–amber);
+padding: 4px 10px;
+border-radius: 2px;
+}
+.issue-date {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 10px;
+color: #777;
+letter-spacing: 1px;
+}
+.masthead h1 {
+font-family: ‘Playfair Display’, Georgia, serif;
+font-weight: 900;
+font-size: clamp(28px, 7vw, 54px);
+color: #fff;
+line-height: 1.1;
+letter-spacing: -0.5px;
+margin-bottom: 10px;
+}
+.masthead h1 em {
+font-style: italic;
+color: var(–amber);
+}
+.masthead-sub {
+font-family: ‘Libre Baskerville’, serif;
+font-style: italic;
+font-size: 17px;
+color: #aaa;
+margin-bottom: 32px;
+line-height: 1.5;
+}
+.masthead-rule {
+border: none;
+border-top: 1px solid #333;
+margin: 24px 0 20px;
+}
+.masthead-meta {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 10px;
+color: #555;
+letter-spacing: 1px;
+display: flex;
+gap: 24px;
+flex-wrap: wrap;
+}
+.masthead-meta span { color: #888; }
+
+/* ── NAV ── */
+.sticky-nav {
+position: sticky;
+top: 0;
+z-index: 100;
+background: var(–ink);
+border-bottom: 2px solid var(–amber);
+overflow-x: auto;
+scrollbar-width: none;
+}
+.sticky-nav::-webkit-scrollbar { display: none; }
+.sticky-nav-inner {
+display: flex;
+gap: 0;
+max-width: 780px;
+margin: 0 auto;
+padding: 0 8px;
+}
+.sticky-nav a {
+text-decoration: none;
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 10px;
+font-weight: 600;
+letter-spacing: 1.5px;
+text-transform: uppercase;
+color: #888;
+padding: 12px 14px;
+white-space: nowrap;
+border-bottom: 2px solid transparent;
+margin-bottom: -2px;
+transition: all 0.2s;
+}
+.sticky-nav a:hover {
+color: var(–amber);
+border-bottom-color: var(–amber);
+}
+
+/* ── LAYOUT ── */
+.container {
+max-width: 780px;
+margin: 0 auto;
+padding: 0 20px 80px;
+}
+
+/* ── SECTION OPENER ── */
+.section-opener {
+margin: 56px 0 32px;
+padding-bottom: 16px;
+border-bottom: 3px double var(–rule);
+}
+.section-num {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 10px;
+font-weight: 600;
+letter-spacing: 3px;
+text-transform: uppercase;
+color: var(–amber);
+margin-bottom: 8px;
+}
+.section-opener h2 {
+font-family: ‘Playfair Display’, serif;
+font-weight: 900;
+font-size: clamp(22px, 5vw, 34px);
+line-height: 1.15;
+color: var(–ink);
+}
+.section-opener .deck {
+font-style: italic;
+color: var(–muted);
+margin-top: 10px;
+font-size: 15px;
+line-height: 1.6;
+}
+
+/* ── PROSE ── */
+p { margin-bottom: 16px; }
+strong { color: var(–ink); font-weight: 700; }
+
+/* ── PULLQUOTE ── */
+.pullquote {
+border-left: 4px solid var(–amber);
+padding: 16px 20px;
+margin: 28px 0;
+background: var(–amber-soft);
+border-radius: 0 4px 4px 0;
+}
+.pullquote p {
+font-family: ‘Playfair Display’, serif;
+font-style: italic;
+font-size: 18px;
+line-height: 1.5;
+color: var(–ink);
+margin: 0;
+}
+.pullquote cite {
+display: block;
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 10px;
+letter-spacing: 1px;
+color: var(–amber);
+margin-top: 10px;
+font-style: normal;
+}
+
+/* ── STUDY CARD ── */
+.study-card {
+background: #fff;
+border: 1px solid var(–rule);
+border-top: 3px solid var(–blue);
+border-radius: 2px;
+padding: 20px 22px;
+margin: 20px 0;
+box-shadow: 2px 3px 0 var(–cream);
+}
+.study-card .study-label {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 9.5px;
+font-weight: 600;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: var(–blue);
+margin-bottom: 8px;
+}
+.study-card h4 {
+font-family: ‘Playfair Display’, serif;
+font-size: 16px;
+font-weight: 700;
+color: var(–ink);
+margin-bottom: 8px;
+line-height: 1.3;
+}
+.study-card .study-meta {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 10px;
+color: var(–cite);
+margin-bottom: 12px;
+letter-spacing: 0.5px;
+}
+.study-card p {
+font-size: 14.5px;
+line-height: 1.65;
+color: #333;
+margin-bottom: 10px;
+}
+.study-card .finding {
+background: var(–blue-soft);
+border-left: 3px solid var(–blue);
+padding: 10px 14px;
+font-size: 13.5px;
+line-height: 1.55;
+border-radius: 0 3px 3px 0;
+margin-top: 8px;
+}
+.study-card .finding strong { color: var(–blue); }
+
+/* ── ALERT BOXES ── */
+.alert-danger, .alert-warn, .alert-good {
+border-radius: 3px;
+padding: 14px 18px;
+margin: 20px 0;
+font-size: 14.5px;
+line-height: 1.6;
+}
+.alert-danger {
+background: var(–red-soft);
+border-left: 4px solid var(–red);
+}
+.alert-warn {
+background: var(–amber-soft);
+border-left: 4px solid var(–amber);
+}
+.alert-good {
+background: var(–green-soft);
+border-left: 4px solid var(–green);
+}
+.alert-label {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 9.5px;
+font-weight: 600;
+letter-spacing: 2px;
+text-transform: uppercase;
+display: block;
+margin-bottom: 6px;
+}
+.alert-danger .alert-label { color: var(–red); }
+.alert-warn .alert-label   { color: var(–amber); }
+.alert-good .alert-label   { color: var(–green); }
+
+/* ── STAT BLOCKS ── */
+.stat-row {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+gap: 12px;
+margin: 24px 0;
+}
+.stat-block {
+background: var(–ink);
+color: #fff;
+padding: 18px 16px;
+text-align: center;
+border-radius: 2px;
+}
+.stat-block .stat-num {
+font-family: ‘Playfair Display’, serif;
+font-size: 36px;
+font-weight: 900;
+color: var(–amber);
+line-height: 1;
+margin-bottom: 6px;
+}
+.stat-block .stat-label {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 10px;
+letter-spacing: 1px;
+color: #aaa;
+text-transform: uppercase;
+line-height: 1.4;
+}
+
+/* ── MECHANISM BOX ── */
+.mechanism {
+background: var(–cream);
+border: 1px solid var(–rule);
+border-radius: 3px;
+padding: 22px 24px;
+margin: 24px 0;
+}
+.mechanism h4 {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 10px;
+font-weight: 600;
+letter-spacing: 2.5px;
+text-transform: uppercase;
+color: var(–muted);
+margin-bottom: 14px;
+}
+.mechanism ol {
+padding-left: 20px;
+}
+.mechanism ol li {
+font-size: 14.5px;
+line-height: 1.65;
+margin-bottom: 10px;
+color: var(–ink);
+}
+.mechanism ol li strong { color: var(–blue); }
+
+/* ── SLEEP STAGES ── */
+.sleep-grid {
+display: grid;
+gap: 10px;
+margin: 20px 0;
+}
+.sleep-stage {
+display: grid;
+grid-template-columns: 80px 1fr;
+gap: 14px;
+align-items: center;
+background: #fff;
+border: 1px solid var(–rule);
+border-radius: 3px;
+padding: 14px 16px;
+}
+.stage-badge {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 11px;
+font-weight: 600;
+text-align: center;
+padding: 8px 4px;
+border-radius: 2px;
+}
+.stage-n3 { background: var(–blue); color: #fff; }
+.stage-rem { background: var(–amber); color: var(–ink); }
+.stage-n12 { background: var(–cream); color: var(–muted); border: 1px solid var(–rule); }
+.sleep-stage-content h5 {
+font-family: ‘Libre Baskerville’, serif;
+font-size: 13.5px;
+font-weight: 700;
+margin-bottom: 3px;
+}
+.sleep-stage-content p {
+font-size: 13px;
+color: var(–muted);
+margin: 0;
+line-height: 1.5;
+}
+
+/* ── PROTOCOL TABLE ── */
+.tbl-wrap { overflow-x: auto; margin: 16px 0; }
+table {
+width: 100%;
+border-collapse: collapse;
+font-size: 13.5px;
+min-width: 340px;
+}
+thead th {
+background: var(–ink);
+color: var(–amber);
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 9.5px;
+font-weight: 600;
+letter-spacing: 1.5px;
+text-transform: uppercase;
+padding: 11px 12px;
+text-align: left;
+}
+tbody tr:nth-child(even) { background: var(–cream); }
+tbody tr:nth-child(odd)  { background: #fff; }
+td {
+padding: 10px 12px;
+border-bottom: 1px solid var(–rule);
+vertical-align: top;
+line-height: 1.5;
+}
+td.bold { font-weight: 700; }
+td.red   { color: var(–red); font-weight: 700; }
+td.green { color: var(–green); font-weight: 700; }
+td.amber { color: var(–amber); font-weight: 700; }
+
+/* ── CHECKLIST ── */
+.checklist { list-style: none; padding: 0; margin: 16px 0; }
+.checklist li {
+display: flex;
+gap: 12px;
+align-items: flex-start;
+padding: 10px 0;
+border-bottom: 1px solid var(–rule);
+font-size: 14.5px;
+line-height: 1.55;
+}
+.checklist li:last-child { border-bottom: none; }
+.check-icon {
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 11px;
+font-weight: 600;
+flex-shrink: 0;
+padding-top: 2px;
+}
+.check-ok  { color: var(–green); }
+.check-no  { color: var(–red); }
+.check-warn{ color: var(–amber); }
+
+/* ── SECTION RULE ── */
+.divider {
+border: none;
+border-top: 1px solid var(–rule);
+margin: 48px 0 0;
+}
+
+/* ── WEEK PROTOCOL ── */
+.week-card {
+background: #fff;
+border: 1px solid var(–rule);
+border-radius: 3px;
+overflow: hidden;
+margin: 12px 0;
+}
+.week-header {
+background: var(–blue);
+color: #fff;
+padding: 10px 16px;
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 11px;
+font-weight: 600;
+letter-spacing: 1.5px;
+text-transform: uppercase;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.week-header .week-badge {
+background: var(–amber);
+color: var(–ink);
+padding: 2px 8px;
+border-radius: 1px;
+font-size: 9px;
+}
+.week-body { padding: 14px 16px; }
+.week-body p { font-size: 13.5px; margin-bottom: 6px; }
+
+/* ── FOOTER ── */
+.footer {
+background: var(–ink);
+color: #555;
+text-align: center;
+padding: 32px 24px;
+font-family: ‘JetBrains Mono’, monospace;
+font-size: 10px;
+letter-spacing: 1px;
+}
+.footer strong { color: var(–amber); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(16px); }
+to   { opacity: 1; transform: translateY(0); }
+}
+.masthead-inner > * {
+animation: fadeUp 0.6s ease both;
+}
+.masthead-inner > *:nth-child(1) { animation-delay: 0.1s; }
+.masthead-inner > *:nth-child(2) { animation-delay: 0.2s; }
+.masthead-inner > *:nth-child(3) { animation-delay: 0.3s; }
+.masthead-inner > *:nth-child(4) { animation-delay: 0.4s; }
+.masthead-inner > *:nth-child(5) { animation-delay: 0.5s; }
+
+@media (max-width: 480px) {
+.stat-row { grid-template-columns: 1fr 1fr; }
+.sleep-stage { grid-template-columns: 64px 1fr; gap: 10px; }
+.stage-badge { font-size: 9.5px; padding: 6px 2px; }
+.sleep-stage-content h5 { font-size: 12.5px; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- MASTHEAD -->
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="issue-line">
+      <span class="issue-tag">Guia Científico</span>
+      <span class="issue-date">Corpo Organizado 2.0 · 2026</span>
+    </div>
+    <div style="margin-bottom: 20px;">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--amber); margin-bottom:4px;">Autor</div>
+      <div style="font-family:'Playfair Display',serif; font-size:20px; font-weight:700; color:#fff; margin-bottom:3px;">Juliano Oliveira</div>
+      <div style="font-family:'Libre Baskerville',serif; font-style:italic; font-size:13px; color:#999; line-height:1.5;">Pós-Graduação em Biomecânica e Cinesiologia<br>Reabilitação Músculo-Esquelética</div>
+    </div>
+    <h1>Por Que Você Continua<br><em>Se Machucando</em></h1>
+    <p class="masthead-sub">A ciência por trás da relação entre volume de treino, sono e lesões recorrentes — e o protocolo definitivo para sair desse ciclo.</p>
+    <hr class="masthead-rule">
+    <div class="masthead-meta">
+      <span>FONTES: 12+ META-ANÁLISES</span>
+      <span>·</span>
+      <span>REVISÃO ATÉ 2025</span>
+      <span>·</span>
+      <span>PUBMED · BJSM · CELL</span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+
+<nav class="sticky-nav">
+  <div class="sticky-nav-inner">
+    <a href="#s1">O Ciclo</a>
+    <a href="#s2">Volume</a>
+    <a href="#s3">Sono</a>
+    <a href="#s4">Mecanismo</a>
+    <a href="#s5">Protocolo</a>
+    <a href="#s6">Plano</a>
+    <a href="#refs">Fontes</a>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- ══════════════════════════════════
+     INTRODUÇÃO
+══════════════════════════════════ -->
+
+<div id="s1">
+<div class="section-opener">
+  <div class="section-num">Introdução</div>
+  <h2>O Ciclo que Ninguém Te Contou</h2>
+  <p class="deck">Você treina, machuca, descansa, volta a treinar — e se machuca de novo. Não é azar. É fisiologia mal aplicada.</p>
+</div>
+
+<p>A maioria das pessoas que convive com lesões recorrentes não tem um problema de técnica. Tem um problema de <strong>hierarquia de recuperação</strong>. Treinam como se o músculo fosse o único tecido que importa — e ignoram que tendões, ligamentos, sistema nervoso e o eixo hormonal operam em relógios completamente diferentes.</p>
+
+<p>A ciência dos últimos 10 anos é clara: dois fatores sozinhos — <strong>volume de treino mal gerenciado</strong> e <strong>sono insuficiente</strong> — explicam a maioria das lesões por overuse em pessoas que treinam regularmente. E o mais importante: os dois fatores se potencializam quando combinados.</p>
+
+<div class="pullquote">
+  <p>"Sleep deprivation doubles musculoskeletal injury risk and reduces VO₂max, sprint speed and strength by 3–10%, independently of training load."</p>
+  <cite>— Load Management and Injury Prevention in Elite Athletes · Premier Science · 2025</cite>
+</div>
+
+<div class="stat-row">
+  <div class="stat-block">
+    <div class="stat-num">1.7×</div>
+    <div class="stat-label">Maior risco de lesão<br>com &lt;7h de sono</div>
+  </div>
+  <div class="stat-block">
+    <div class="stat-num">+34%</div>
+    <div class="stat-label">Risco de lesão com<br>sono curto (meta-análise)</div>
+  </div>
+  <div class="stat-block">
+    <div class="stat-num">50%</div>
+    <div class="stat-label">De atletas de elite dormem<br>menos do que deveriam</div>
+  </div>
+  <div class="stat-block">
+    <div class="stat-num">25%</div>
+    <div class="stat-num" style="font-size:22px; color:#c0392b;">▼</div>
+    <div class="stat-label">Queda na testosterona<br>em 1 noite sem dormir</div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════
+     SEÇÃO 2 — VOLUME
+══════════════════════════════════ -->
+
+<hr class="divider">
+<div id="s2">
+<div class="section-opener">
+  <div class="section-num">Seção 01</div>
+  <h2>Volume de Treino:<br>Quando o Remédio Vira Veneno</h2>
+  <p class="deck">A relação entre volume e lesão não é linear. Tem um ponto ótimo — e um abismo do outro lado.</p>
+</div>
+
+<p>A ciência sobre volume de treino evoluiu enormemente na última década. Não se trata mais de "mais é melhor" nem de "menos é mais". Trata-se de <strong>respeitar a curva dose-resposta de cada tecido</strong>.</p>
+
+<div class="study-card">
+  <div class="study-label">Meta-análise · n = 5.097</div>
+  <h4>Currier et al. (2023) — British Journal of Sports Medicine</h4>
+  <div class="study-meta">BJSM · 2023 · Revisão Bayesiana em Rede · 192 estudos incluídos</div>
+  <p>A meta-análise mais robusta já publicada sobre prescrição de treino de resistência. Analisou 5.097 participantes e mapeou a curva dose-resposta entre volume semanal e adaptação.</p>
+  <div class="finding">
+    <strong>Achado central:</strong> 10–20 séries por grupo muscular por semana representa a zona de máxima eficiência. Acima de 20 séries, o retorno em hipertrofia e força <em>diminui</em> — e o risco de lesão aumenta de forma não-linear. Cargas acima de 80% 1RM maximizam força, mas qualquer faixa de repetições produz hipertrofia similar se o volume for controlado.
+  </div>
+</div>
+
+<div class="study-card">
+  <div class="study-label">Revisão Sistemática · 67 estudos · 710 efeitos</div>
+  <h4>Pelland et al. (2024) — The Resistance Training Dose-Response</h4>
+  <div class="study-meta">2024 · Análise de 67 estudos controlados · 710 medidas de efeito</div>
+  <p>Revisão sistemática que mapeou a relação dose-resposta em detalhe sem precedentes, cobrindo iniciantes, intermediários e atletas avançados.</p>
+  <div class="finding">
+    <strong>Achado central:</strong> Há um ponto de saturação claro — e ele é mais baixo do que as pessoas acham. Para a maioria dos praticantes, 12–16 séries semanais/grupo já estão no limite superior produtivo. O volume excessivo gera microtrauma tecidual cumulativo sem o benefício correspondente.
+  </div>
+</div>
+
+<div class="alert-danger">
+  <span class="alert-label">⚠ Paradoxo do treino excessivo</span>
+  Pessoas que se machucam com frequência raramente treinam <em>pouco</em>. Geralmente treinam <em>demais para a capacidade de recuperação que têm</em>. O problema não é o volume absoluto — é o volume relativo ao quanto o sistema consegue reparar entre sessões.
+</div>
+
+<p><strong>O descompasso músculo-tendão</strong> é o mecanismo específico mais estudado. O músculo tem síntese proteica rápida e células satélite ativas — adapta-se em dias. O tendão é dominado por colágeno tipo I com tenocitos de baixíssima atividade metabólica. Estudos com datação por radiocarbono mostram que o núcleo do colágeno tendíneo adulto tem renovação mínima ao longo de <em>décadas</em>.</p>
+
+<div class="study-card">
+  <div class="study-label">Série de estudos longitudinais · 2016–2024</div>
+  <h4>Mersmann et al. — Journal of Applied Physiology</h4>
+  <div class="study-meta">Journal of Applied Physiology · Frontiers in Sports and Active Living · 2016–2024</div>
+  <p>Série de estudos acompanhando atletas adolescentes de voleibol ao longo de temporadas completas, medindo strain tendíneo com ultrassonografia de alta resolução.</p>
+  <div class="finding">
+    <strong>Achado central:</strong> Em períodos de ganho rápido de força muscular, o tendão patelar apresentou strain de 10–12,5% durante contrações máximas — valor considerado não-fisiológico e de alto risco para lesão por overuse. O treino pliométrico foi identificado como potente estímulo muscular, mas <em>fraco estímulo tendíneo</em> — o maior gatilho do descompasso.
+  </div>
+</div>
+
+<div class="tbl-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Tecido</th>
+      <th>Tempo de Adaptação</th>
+      <th>Estímulo Ideal</th>
+      <th>Resultado do Excesso</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="bold">Músculo</td>
+      <td>Dias a semanas</td>
+      <td>Qualquer carga com volume controlado</td>
+      <td class="amber">Overreaching → fadiga</td>
+    </tr>
+    <tr>
+      <td class="bold">Tendão</td>
+      <td>Semanas a meses</td>
+      <td>Isometria / excêntrico pesado, baixa velocidade</td>
+      <td class="red">Tendinopatia / ruptura</td>
+    </tr>
+    <tr>
+      <td class="bold">Ligamento</td>
+      <td>Meses</td>
+      <td>Carga progressiva controlada</td>
+      <td class="red">Espessamento patológico / lesão</td>
+    </tr>
+    <tr>
+      <td class="bold">Osso</td>
+      <td>Meses a 1 ano+</td>
+      <td>Impacto progressivo + carga</td>
+      <td class="red">Fratura por estresse</td>
+    </tr>
+    <tr>
+      <td class="bold">SNC / Hormonal</td>
+      <td>24–96h por sessão</td>
+      <td>Periodização com deload regular</td>
+      <td class="red">Overtraining / colapso hormonal</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="alert-warn">
+  <span class="alert-label">Regra dos 10%</span>
+  Nunca aumente a carga total (volume × intensidade × frequência) em mais de 10% por semana. O tecido conjuntivo se adapta 2 a 4× mais lentamente que o músculo. Respeitar essa janela não é limitação — é proteção.
+</div>
+</div>
+
+<!-- ══════════════════════════════════
+     SEÇÃO 3 — SONO
+══════════════════════════════════ -->
+
+<hr class="divider">
+<div id="s3">
+<div class="section-opener">
+  <div class="section-num">Seção 02</div>
+  <h2>Sono: O Fator de Risco<br>que Ninguém Monitora</h2>
+  <p class="deck">Nenhuma estratégia de recuperação chega perto do sono. E privação de sono não é apenas cansaço — é colapso hormonal, imunológico e neuromuscular.</p>
+</div>
+
+<p>A literatura científica dos últimos 5 anos foi categórica: sono insuficiente é um fator de risco <strong>independente</strong> para lesão musculoesquelética. Isso significa que mesmo controlando volume de treino, nutrição e técnica — o sono sozinho prediz lesão.</p>
+
+<div class="study-card">
+  <div class="study-label">Meta-análise · OR = 1.34 · 2025</div>
+  <h4>Joachim et al. — Sleep Duration and Sports Injury Risk in Athletes</h4>
+  <div class="study-meta">Research Square · 2025 · Revisão Estruturada + Meta-análise · PRISMA</div>
+  <p>Primeira meta-análise a quantificar especificamente a relação entre <em>duração</em> do sono (não apenas qualidade) e risco de lesão em atletas adultos.</p>
+  <div class="finding">
+    <strong>Achado central:</strong> Sono curto foi associado a maior risco de lesão com OR = 1,34 (IC 95%: 1,08–1,66; p = 0,007). Em adolescentes que dormiam consistentemente menos de 8h, o OR foi de 1,58 — ou seja, 58% mais chance de lesão musculoesquelética.
+  </div>
+</div>
+
+<div class="study-card">
+  <div class="study-label">Revisão sistemática · 45 estudos · PRISMA 2024</div>
+  <h4>Kong et al. (2025) — Frontiers in Physiology</h4>
+  <div class="study-meta">Frontiers in Physiology · 2025 · 45 RCTs e crossover studies · PubMed, Cochrane, Embase, Web of Science</div>
+  <p>Meta-análise que investigou os efeitos da privação de sono em performance aeróbia, anaeróbia, força máxima, potência explosiva, velocidade, controle técnico e percepção de esforço (RPE).</p>
+  <div class="finding">
+    <strong>Achado central:</strong> A privação de sono prejudica significativamente performance em <em>todos</em> os domínios avaliados em atletas — força máxima, potência explosiva, velocidade e controle de habilidades. O RPE aumenta, o que significa que o atleta percebe o mesmo esforço como muito maior, gerando compensações de movimento que predispõem a lesão.
+  </div>
+</div>
+
+<div class="study-card">
+  <div class="study-label">Revisão narrativa multidimensional · 2025</div>
+  <h4>Lekka et al. — Sleep and Athletic Performance: Physiological and Molecular Mechanisms</h4>
+  <div class="study-meta">Journal of Clinical Medicine · MDPI · Outubro 2025 · PubMed/Medline + Cochrane</div>
+  <p>Revisão abrangente dos mecanismos fisiológicos, moleculares e epigenéticos pelos quais o sono influencia desempenho e lesão em atletas.</p>
+  <div class="finding">
+    <strong>Achado central:</strong> Uma única noite sem sono pode reduzir a testosterona em quase 25%. A privação crônica eleva IL-6 e CRP (marcadores inflamatórios), suprime a síntese de colágeno e cria um ambiente catabólico sistêmico que fragiliza tendões e tecidos conjuntivos. Sono insuficiente (&lt;7h/noite) em jovens aumenta o risco de lesão musculoesquelética em 1,7×.
+  </div>
+</div>
+
+<div class="pullquote">
+  <p>"Sleep deprivation elevates cortisol and other stress hormones, driving muscle protein breakdown and impairing glycogen repletion. Even modest sleep reduction raises pro-inflammatory cytokines, creating a systemic catabolic environment that can weaken connective tissues."</p>
+  <cite>— AACSM · Sleep Deprivation and Increased Risk of Sports-Related Injuries · 2025</cite>
+</div>
+
+<p>O estudo mais dramático da literatura: no acompanhamento de 17 jogadoras de voleibol ao longo de meses (54 lesões registradas), <strong>todas as lesões foram precedidas por uma noite de sono mais curto</strong>. Os autores declararam privação de sono como "fator de risco independente" para lesão musculoesquelética.</p>
+</div>
+
+<!-- ══════════════════════════════════
+     SEÇÃO 4 — MECANISMO
+══════════════════════════════════ -->
+
+<hr class="divider">
+<div id="s4">
+<div class="section-opener">
+  <div class="section-num">Seção 03</div>
+  <h2>Como o Sono Destrói<br>(ou Reconstrói) o Seu Corpo</h2>
+  <p class="deck">O sono não é descanso passivo. É o período mais anabólico das 24h. Privar-se dele é privar o tecido de sua janela de reparo.</p>
+</div>
+
+<div class="sleep-grid">
+  <div class="sleep-stage">
+    <div class="stage-badge stage-n3">N3<br>Sono<br>Profundo</div>
+    <div class="sleep-stage-content">
+      <h5>A janela anabólica real</h5>
+      <p>Pico de GH, testosterona e IGF-1. Síntese proteica máxima. Reparo do colágeno tendíneo. Ocorre principalmente nas primeiras 2–3h da noite. Interromper o sono antes completa esse ciclo é como sair da academia antes de terminar a sessão.</p>
+    </div>
+  </div>
+  <div class="sleep-stage">
+    <div class="stage-badge stage-rem">REM</div>
+    <div class="sleep-stage-content">
+      <h5>Consolidação motora e coordenação</h5>
+      <p>Consolida padrões motores aprendidos no treino. Restaura coordenação neuromuscular fina. Privação de REM = maior chance de erros de movimento e compensações que causam lesão.</p>
+    </div>
+  </div>
+  <div class="sleep-stage">
+    <div class="stage-badge stage-n12">N1 / N2</div>
+    <div class="sleep-stage-content">
+      <h5>Transição e memória procedural</h5>
+      <p>N2 consolida memória procedural (habilidades motoras). Estágio de transição necessário para atingir N3 e REM repetidamente ao longo da noite (4–6 ciclos de ~90min).</p>
+    </div>
+  </div>
+</div>
+
+<div class="study-card">
+  <div class="study-label">Descoberta mecanística · Cell · 2025</div>
+  <h4>Ding et al. — Neuroendocrine Circuit for Sleep-Dependent Growth Hormone Release</h4>
+  <div class="study-meta">Cell · Elsevier · Junho 2025 · UC Berkeley · DOI: 10.1016/j.cell.2025.05.039</div>
+  <p>Estudo que mapeou com precisão sem precedentes o circuito neuronal hipotalâmico responsável pela liberação do hormônio do crescimento durante o sono — usando optogenética e rastreamento de circuitos em tempo real.</p>
+  <div class="finding">
+    <strong>Achado central:</strong> Neurônios GHRH (acelerador) e SST/somatostatina (freio) operam de forma distinta durante REM e NREM para liberar GH. O GH liberado durante o sono fortalece músculo e osso, e regula o locus coeruleus para controlar arousal. Restrição de sono suprime diretamente esse pulso de GH — e recuperação de sono pode restaurá-lo. Implicação prática: as primeiras 2–3h de sono são inegociáveis para reparo tecidual.
+  </div>
+</div>
+
+<div class="mechanism">
+  <h4>Cascata fisiológica: como a privação de sono gera lesão</h4>
+  <ol>
+    <li><strong>↓ Sono N3</strong> → Queda na secreção de GH e testosterona. Ambiente catabólico instalado.</li>
+    <li><strong>↑ Cortisol crônico</strong> → Interfere no receptor androgênico, suprime GnRH/LH via gene Pdyn. Síntese proteica reduzida.</li>
+    <li><strong>↑ IL-6 e CRP</strong> → Inflamação sistêmica de baixo grau. Reparação de microtraumas desacelerada. Colágeno tendíneo fragilizado.</li>
+    <li><strong>↓ Glicogênio muscular</strong> → Menor energia disponível para controle neuromuscular fino durante o treino.</li>
+    <li><strong>↓ Coordenação neuromuscular</strong> → Privação de REM prejudica consolidação de padrões motores. RPE aumenta para o mesmo esforço.</li>
+    <li><strong>↑ Compensações de movimento</strong> → Fadiga + coordenação ruim = padrões alterados que sobrecarregam estruturas secundárias.</li>
+    <li><strong>Lesão</strong> → Tecido conjuntivo não reparado + carga mecânica = ponto de ruptura.</li>
+  </ol>
+</div>
+
+<div class="study-card">
+  <div class="study-label">Revisão narrativa · BJSM · 2021</div>
+  <h4>Walsh et al. — Sleep and the Athlete: 2021 Expert Consensus Recommendations</h4>
+  <div class="study-meta">British Journal of Sports Medicine · 2021 · Painel de 17 especialistas internacionais</div>
+  <p>Consenso de especialistas — a referência normativa para recomendações de sono em atletas e praticantes de atividade física.</p>
+  <div class="finding">
+    <strong>Recomendações oficiais:</strong> Adultos: 7–9h por noite. Adolescentes atletas: 8–10h. Extensão de sono (dormir mais por 2–3 semanas) melhora tempo de reação, precisão técnica, velocidade e reduz lesões. Soneca de 20–30min pode compensar déficits parciais noturnos.
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════
+     SEÇÃO 5 — PROTOCOLO
+══════════════════════════════════ -->
+
+<hr class="divider">
+<div id="s5">
+<div class="section-opener">
+  <div class="section-num">Seção 04</div>
+  <h2>O Protocolo para Parar<br>de Se Machucar</h2>
+  <p class="deck">Não existe atalho. Existe hierarquia. Siga esta ordem e o ciclo de lesões se quebra.</p>
+</div>
+
+<div class="alert-good">
+  <span class="alert-label">✓ Princípio central</span>
+  O problema de quem treina e continua se machucando raramente é técnica. É <strong>recuperação insuficiente para o volume aplicado</strong>. A solução tem duas frentes simultâneas: reduzir o estímulo lesivo e maximizar a capacidade de reparo.
+</div>
+
+<h3 style="font-family:'Playfair Display',serif; font-size:20px; margin:28px 0 16px; color:var(--blue);">Pilar 1 — Hierarquia de Recuperação</h3>
+<p>Baseada na umbrella review de Lis et al. (2024, Sports Medicine Open, 22 revisões sistemáticas, 1.100 atletas):</p>
+
+<ul class="checklist">
+  <li>
+    <span class="check-icon check-ok">[01]</span>
+    <div><strong>Sono 7–9h (inegociável)</strong><br>GH, testosterona, síntese de colágeno, consolidação motora. Sem isso, nada mais funciona adequadamente. Priorize horário fixo de dormir — o ritmo circadiano determina quando a janela anabólica abre.</div>
+  </li>
+  <li>
+    <span class="check-icon check-ok">[02]</span>
+    <div><strong>Proteína 1,6–2,2g/kg/dia (inegociável)</strong><br>Substrato indispensável para síntese proteica muscular e de colágeno tendíneo. Sem proteína suficiente, o GH liberado durante o sono não encontra matéria-prima para trabalhar.</div>
+  </li>
+  <li>
+    <span class="check-icon check-ok">[03]</span>
+    <div><strong>Crioterapia 10–15min a 10–15°C (forte evidência)</strong><br>Reduz inflamação aguda e CK sérica. Útil nas 24–48h pós-sessão pesada. Não use cronicamente — a inflamação aguda faz parte do processo adaptativo.</div>
+  </li>
+  <li>
+    <span class="check-icon check-ok">[04]</span>
+    <div><strong>Roupas de compressão (forte evidência)</strong><br>Reduz DOMS, melhora clearance de lactato. Usar nas primeiras 2–4h pós-treino intenso.</div>
+  </li>
+  <li>
+    <span class="check-icon check-ok">[05]</span>
+    <div><strong>Recuperação ativa leve (evidência moderada)</strong><br>Caminhada, mobilidade, natação leve. Aumenta fluxo sanguíneo e acelera clearance de metabólitos sem acrescentar estresse mecânico.</div>
+  </li>
+</ul>
+
+<h3 style="font-family:'Playfair Display',serif; font-size:20px; margin:28px 0 16px; color:var(--blue);">Pilar 2 — Gestão de Volume com ACWR</h3>
+
+<p>O Acute-to-Chronic Workload Ratio (ACWR) — baseado em Pulici et al. (2024, Applied Sciences) — é a ferramenta mais validada para prevenir lesões por overuse:</p>
+
+<div class="tbl-wrap">
+<table>
+  <thead>
+    <tr><th>ACWR</th><th>Zona</th><th>Risco</th><th>Ação</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="bold">&lt; 0,8</td><td>Subcarga</td><td class="amber">Baixo-moderado</td><td>Aumentar gradualmente</td></tr>
+    <tr><td class="bold">0,8 – 1,3</td><td class="green">Zona segura</td><td class="green">Mínimo</td><td>Manter ou progredir</td></tr>
+    <tr><td class="bold">1,3 – 1,5</td><td>Sobrecarga funcional</td><td class="amber">Moderado</td><td>Maximizar recuperação</td></tr>
+    <tr><td class="bold">&gt; 1,5</td><td class="red">Zona de perigo</td><td class="red">Alto</td><td>Deload imediato</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 style="font-family:'Playfair Display',serif; font-size:20px; margin:28px 0 16px; color:var(--blue);">Pilar 3 — Protocolo Específico para Tendão</h3>
+
+<p>Baseado em Mersmann et al. (2024) e Bohm et al. (2019):</p>
+
+<ul class="checklist">
+  <li>
+    <span class="check-icon check-ok">[A]</span>
+    <div><strong>Isometria como base (semanas 1–4)</strong><br>30–45 segundos de contração isométrica a 60–70% 1RM. Potente estímulo para o tendão, mínimo estresse mecânico dinâmico. Reduz dor tendínea em até 88% em 24h (Cook & Purdam, 2019).</div>
+  </li>
+  <li>
+    <span class="check-icon check-ok">[B]</span>
+    <div><strong>Excêntrico pesado e lento (semanas 3–8)</strong><br>Fase excêntrica de 4–6 segundos a 60–75% 1RM. O principal estímulo para renovação de colágeno tendíneo identificado na literatura.</div>
+  </li>
+  <li>
+    <span class="check-icon check-warn">[C]</span>
+    <div><strong>Pliométrico só após a base</strong><br>Nunca introduzir pliométrico antes de 10–12 semanas de base isométrica + excêntrica, ausência de dor tendínea e ACWR na zona segura. O descompasso músculo-tendão é máximo quando se pula essa etapa.</div>
+  </li>
+</ul>
+
+<h3 style="font-family:'Playfair Display',serif; font-size:20px; margin:28px 0 16px; color:var(--blue);">Pilar 4 — Higiene do Sono para Quem Treina</h3>
+
+<p>Baseado em Vitale et al. (Int J Sports Med, 2019) e Walsh et al. (BJSM, 2021):</p>
+
+<ul class="checklist">
+  <li>
+    <span class="check-icon check-ok">[1]</span>
+    <div><strong>Horário fixo de acordar (7 dias/semana)</strong><br>É o âncora do ritmo circadiano. Consistência no horário de acordar é mais importante que o horário de dormir para regular a qualidade do sono.</div>
+  </li>
+  <li>
+    <span class="check-icon check-ok">[2]</span>
+    <div><strong>Quarto frio (18–20°C), escuro e silencioso</strong><br>A queda de temperatura corporal é um sinal fisiológico crítico para iniciar N3. Temperatura elevada compromete sono profundo mesmo que a duração total seja adequada.</div>
+  </li>
+  <li>
+    <span class="check-icon check-ok">[3]</span>
+    <div><strong>Sem telas 60min antes de dormir</strong><br>Luz azul suprime melatonina. Para atletas, modo escuro + óculos de filtro âmbar são alternativas se necessário.</div>
+  </li>
+  <li>
+    <span class="check-icon check-ok">[4]</span>
+    <div><strong>Treinos intensos: terminar 4–6h antes de dormir</strong><br>Exercício intenso eleva temperatura corporal, cortisol e adrenalina. Treinar à noite reduz a qualidade do N3 — a janela anabólica mais importante.</div>
+  </li>
+  <li>
+    <span class="check-icon check-ok">[5]</span>
+    <div><strong>Soneca de 20–30min (se dormir mal à noite)</strong><br>Compensa parcialmente déficits noturnos. Evitar após 15h para não comprometer o sono noturno.</div>
+  </li>
+  <li>
+    <span class="check-icon check-no">[✗]</span>
+    <div><strong>Álcool pós-treino</strong><br>Reduz duração do REM e suprime GH noturno. Mesmo uma dose moderada compromete a recuperação da noite.</div>
+  </li>
+</ul>
+</div>
+
+<!-- ══════════════════════════════════
+     SEÇÃO 6 — PLANO SEMANAL
+══════════════════════════════════ -->
+
+<hr class="divider">
+<div id="s6">
+<div class="section-opener">
+  <div class="section-num">Seção 05</div>
+  <h2>Plano Semanal para Quem<br>Está em Ciclo de Lesões</h2>
+  <p class="deck">Fase de saída do ciclo: 8 semanas para reorganizar a hierarquia de recuperação antes de progredir volume.</p>
+</div>
+
+<div class="alert-danger">
+  <span class="alert-label">⚠ Importante antes de começar</span>
+  Se você está em ciclo de lesões recorrentes, <strong>o passo zero é reduzir volume 40–50%</strong> imediatamente. Não é fraqueza — é o protocolo correto. O tecido lesionado precisa primeiro de espaço para reparar antes de receber novo estímulo.
+</div>
+
+<div class="week-card">
+  <div class="week-header">
+    Semanas 1–2 — Reorganização
+    <span class="week-badge">BASE</span>
+  </div>
+  <div class="week-body">
+    <p><strong>Volume:</strong> 50–60% do volume habitual. Apenas o mínimo efetivo (MEV).</p>
+    <p><strong>Intensidade:</strong> Reduzir 15–20%. Foco em técnica e controle motor.</p>
+    <p><strong>Sono:</strong> Implementar protocolo de higiene imediatamente. Meta: 7,5–8h/noite consistentes.</p>
+    <p><strong>Tendão:</strong> Isometria sustentada (30–45s) para os grupos musculares afetados. Sem excêntrico ainda.</p>
+    <p><strong>Nutrição:</strong> Confirmar ingestão proteica ≥1,6g/kg/dia. Adicionar vitamina C (síntese de colágeno) e ômega-3 (antiinflamatório).</p>
+  </div>
+</div>
+
+<div class="week-card">
+  <div class="week-header">
+    Semanas 3–5 — Reconstrução
+    <span class="week-badge">CONSTRUIR</span>
+  </div>
+  <div class="week-body">
+    <p><strong>Volume:</strong> Retornar ao MEV de forma controlada. Progressão máxima de 10%/semana.</p>
+    <p><strong>Intensidade:</strong> Manter 65–75% 1RM. Introduzir excêntrico lento (4–6s) nos exercícios-chave.</p>
+    <p><strong>Sono:</strong> Monitorar com Escala ERec diária. Se ERec &lt;6 por 3 dias seguidos → deload automático.</p>
+    <p><strong>ACWR:</strong> Manter rigorosamente entre 0,8–1,2. Calcular a cada semana.</p>
+    <p><strong>Deload:</strong> Semana 5 = redução de 50% em volume, intensidade mantida.</p>
+  </div>
+</div>
+
+<div class="week-card">
+  <div class="week-header">
+    Semanas 6–8 — Consolidação
+    <span class="week-badge">FORTALECER</span>
+  </div>
+  <div class="week-body">
+    <p><strong>Volume:</strong> MAV (máximo adaptativo). Ainda abaixo do MRV — nunca ultrapassar.</p>
+    <p><strong>Intensidade:</strong> Progredir para 75–80% 1RM onde não há envolvimento tendíneo lesionado.</p>
+    <p><strong>Sono:</strong> Monitorar FC de repouso. Elevação &gt;5–7bpm acima da média → reduzir carga.</p>
+    <p><strong>Tendão:</strong> Introduzir concêntrico com velocidade moderada. Sem pliométrico ainda.</p>
+    <p><strong>Critério de progressão:</strong> Zero dor tendínea, ACWR 0,8–1,3, ERec ≥7 na maioria dos dias.</p>
+  </div>
+</div>
+
+<div class="alert-good">
+  <span class="alert-label">✓ Sinal de que o protocolo está funcionando</span>
+  Depois de 4–6 semanas: ausência de dor articular/tendínea pós-treino, FC de repouso estável ou em queda, sono mais profundo (acordar sem alarme), performance retornando gradualmente. Esses sinais indicam que a recuperação está superando o estresse aplicado.
+</div>
+
+<h3 style="font-family:'Playfair Display',serif; font-size:20px; margin:32px 0 14px;">Sinais de Alerta — Quando Parar e Reduzir</h3>
+<p>Se <strong>3 ou mais</strong> desses sinais persistirem por mais de 2 semanas, corte o volume imediatamente:</p>
+
+<ul class="checklist">
+  <li><span class="check-icon check-no">[!]</span><div>Queda de performance — não consegue repetir cargas anteriores</div></li>
+  <li><span class="check-icon check-no">[!]</span><div>Fadiga persistente mesmo após dias de descanso</div></li>
+  <li><span class="check-icon check-no">[!]</span><div>Sono prejudicado — dificuldade de adormecer ou acordar cansado</div></li>
+  <li><span class="check-icon check-no">[!]</span><div>FC de repouso &gt;5–7bpm acima da média pessoal</div></li>
+  <li><span class="check-icon check-no">[!]</span><div>Dor tendínea ou articular que persiste mais de 24h pós-treino</div></li>
+  <li><span class="check-icon check-no">[!]</span><div>Irritabilidade, apatia ou perda de motivação para treinar</div></li>
+  <li><span class="check-icon check-no">[!]</span><div>Infecções recorrentes (gripes, herpes, etc.) — imunossupressão por cortisol crônico</div></li>
+  <li><span class="check-icon check-no">[!]</span><div>Platô de mais de 3 semanas sem mudança nutricional ou de sono</div></li>
+</ul>
+</div>
+
+<!-- ══════════════════════════════════
+     REFERÊNCIAS
+══════════════════════════════════ -->
+
+<hr class="divider">
+<div id="refs">
+<div class="section-opener">
+  <div class="section-num">Referências</div>
+  <h2>Fontes Científicas</h2>
+</div>
+
+<div class="mechanism">
+  <h4>Volume de Treino e Lesão por Overuse</h4>
+  <ol>
+    <li>Currier BS et al. (2023). Resistance training prescription for muscle strength and hypertrophy: systematic review and Bayesian network meta-analysis. <em>British Journal of Sports Medicine</em>, 57(18), 1211–1220.</li>
+    <li>Pelland JC et al. (2024). The Resistance Training Dose-Response. [Meta-análise — 67 estudos, 710 efeitos].</li>
+    <li>Mersmann F et al. (2016–2024). Athletic training and muscle-tendon adaptation. <em>Journal of Applied Physiology · Frontiers in Sports and Active Living</em>.</li>
+    <li>Bohm S et al. (2019). Functional Adaptation of Connective Tissue by Training. <em>German Journal of Sports Medicine</em>.</li>
+    <li>Pulici L et al. (2024). Systematic Review on the Acute to Chronic Workload Ratio for Injury Prevention. <em>Applied Sciences</em>, 14(11), 4449.</li>
+    <li>Cook JL & Purdam CR. (2019). How do tendons adapt? <em>Journal of Applied Physiology</em>. PMC.</li>
+  </ol>
+</div>
+
+<div class="mechanism">
+  <h4>Sono, Recuperação e Risco de Lesão</h4>
+  <ol>
+    <li>Kong et al. (2025). Effects of sleep deprivation on sports performance and perceived exertion: systematic review and meta-analysis. <em>Frontiers in Physiology</em>. PMID: 40236824.</li>
+    <li>Lekka et al. (2025). Sleep and Athletic Performance: A Multidimensional Review of Physiological and Molecular Mechanisms. <em>Journal of Clinical Medicine</em>. MDPI.</li>
+    <li>Rygielski A et al. (2024). The Impact of Sleep on Athletes Performance and Injury Risk: A Narrative Review. <em>Quality in Sport</em>, 19, 54333.</li>
+    <li>Wojtczak K et al. (2024). Sleep Deprivation as a Risk Factor for Injuries in Athletes. <em>Quality in Sport</em>, 20, 53480.</li>
+    <li>Walsh NP et al. (2021). Sleep and the athlete: narrative review and 2021 expert consensus recommendations. <em>British Journal of Sports Medicine</em>, 55(7), 356–368.</li>
+    <li>Hatia M et al. (2024). A Narrative Review of the Impact of Sleep on Athletes. <em>Cureus</em>, 16(12), e76635.</li>
+    <li>Joachim MR et al. (2025). Sleep Duration and Sports Injury Risk in Athletes: Meta-Analysis. <em>Research Square / preprint</em>.</li>
+    <li>Dobrosielski DA et al. (2021). The association between poor sleep and sport injuries in adult athletic populations: systematic review. <em>Sports Medicine</em>, 51, 777–793.</li>
+  </ol>
+</div>
+
+<div class="mechanism">
+  <h4>Mecanismos Hormonais e Moleculares</h4>
+  <ol>
+    <li>Ding et al. (2025). Neuroendocrine circuit for sleep-dependent growth hormone release. <em>Cell</em>. DOI: 10.1016/j.cell.2025.05.039. UC Berkeley.</li>
+    <li>Cadegiani FA & Kater CE. (2017). Hormonal aspects of overtraining syndrome: a systematic review. <em>BMC Sports Science, Medicine and Rehabilitation</em>, 9(1), 14.</li>
+    <li>Dattilo M et al. (2011). Sleep and muscle recovery: endocrinological and molecular basis. <em>Medical Hypotheses</em>, 77(2), 220–222.</li>
+    <li>Lis S et al. (2024). Effectiveness of Recovery Strategies After Training: Umbrella Review. <em>Sports Medicine Open</em>, 10, 55.</li>
+    <li>Vitale KC et al. (2019). Sleep Hygiene for Optimizing Recovery in Athletes. <em>International Journal of Sports Medicine</em>, 40(08), 535–543.</li>
+    <li>Premierscience.com. (2025). Load Management and Injury Prevention in Elite Athletes: A Narrative Review. <em>Premier Journal of Science</em>.</li>
+  </ol>
+</div>
+</div>
+
+<!-- CTA SECTION -->
+
+<div style="background: linear-gradient(160deg, #0a1628 0%, #1b3a5c 60%, #1e4d7a 100%); padding: 64px 24px; margin-top: 0; position: relative; overflow: hidden;">
+  <div style="position:absolute; top:-60px; right:-60px; width:240px; height:240px; border-radius:50%; background:rgba(232,148,58,0.08); pointer-events:none;"></div>
+  <div style="position:absolute; bottom:-40px; left:-40px; width:180px; height:180px; border-radius:50%; background:rgba(46,109,164,0.15); pointer-events:none;"></div>
+
+  <div style="max-width:620px; margin:0 auto; text-align:center; position:relative; z-index:2;">
+
+```
+<div style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:#d68910; margin-bottom:20px;">Próximo Passo</div>
+
+<h2 style="font-family:'Playfair Display',Georgia,serif; font-weight:900; font-size:clamp(26px,6vw,42px); color:#fff; line-height:1.15; margin-bottom:16px; letter-spacing:-0.3px;">
+  Este guia é só o começo.<br><em style="color:#d68910;">O método completo te espera.</em>
+</h2>
+
+<p style="font-family:'Libre Baskerville',serif; font-size:16px; color:#8fb3d4; line-height:1.7; margin-bottom:32px; font-style:italic;">
+  Você acabou de ver a ciência por trás do ciclo de lesões. O Corpo Organizado 2.0 é o sistema completo — com protocolos práticos, progressões por nível e acompanhamento — para você finalmente treinar sem se machucar.
+</p>
+
+<!-- Bullets de prova -->
+<div style="display:flex; flex-direction:column; gap:10px; margin-bottom:36px; text-align:left; max-width:440px; margin-left:auto; margin-right:auto;">
+  <div style="display:flex; gap:12px; align-items:flex-start;">
+    <span style="color:#d68910; font-family:'JetBrains Mono',monospace; font-weight:700; font-size:14px; flex-shrink:0; margin-top:1px;">→</span>
+    <span style="font-family:'Libre Baskerville',serif; font-size:14px; color:#c5ddf0; line-height:1.5;">8 Estações de Movimento com 4 níveis de progressão</span>
+  </div>
+  <div style="display:flex; gap:12px; align-items:flex-start;">
+    <span style="color:#d68910; font-family:'JetBrains Mono',monospace; font-weight:700; font-size:14px; flex-shrink:0; margin-top:1px;">→</span>
+    <span style="font-family:'Libre Baskerville',serif; font-size:14px; color:#c5ddf0; line-height:1.5;">Protocolo de volume e recuperação individualizado</span>
+  </div>
+  <div style="display:flex; gap:12px; align-items:flex-start;">
+    <span style="color:#d68910; font-family:'JetBrains Mono',monospace; font-weight:700; font-size:14px; flex-shrink:0; margin-top:1px;">→</span>
+    <span style="font-family:'Libre Baskerville',serif; font-size:14px; color:#c5ddf0; line-height:1.5;">Do sedentário ao atleta — sem precisar de equipamentos caros</span>
+  </div>
+  <div style="display:flex; gap:12px; align-items:flex-start;">
+    <span style="color:#d68910; font-family:'JetBrains Mono',monospace; font-weight:700; font-size:14px; flex-shrink:0; margin-top:1px;">→</span>
+    <span style="font-family:'Libre Baskerville',serif; font-size:14px; color:#c5ddf0; line-height:1.5;">Base científica aplicada por Juliano Oliveira — Biomecânica e Reabilitação</span>
+  </div>
+</div>
+
+<!-- CTA Button -->
+<a href="SEU_LINK_AQUI" target="_blank" style="
+  display: inline-block;
+  background: linear-gradient(135deg, #d68910, #e8943a);
+  color: #0a1628;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 18px 40px;
+  border-radius: 3px;
+  box-shadow: 0 4px 24px rgba(232,148,58,0.35);
+  transition: all 0.2s;
+  margin-bottom: 16px;
+">Quero Sair do Ciclo de Lesões →</a>
+
+<div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#4a6680; margin-top:14px; letter-spacing:1px;">
+  CURSO ONLINE · CORPO ORGANIZADO 2.0
+</div>
+
+<!-- Assinatura autor -->
+<div style="margin-top:36px; padding-top:24px; border-top:1px solid rgba(255,255,255,0.08);">
+  <div style="font-family:'Playfair Display',serif; font-style:italic; font-size:16px; color:#fff; margin-bottom:4px;">Juliano Oliveira</div>
+  <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#4a6680; letter-spacing:1px;">PÓS-GRADUAÇÃO EM BIOMECÂNICA E CINESIOLOGIA · REABILITAÇÃO MÚSCULO-ESQUELÉTICA</div>
+</div>
+```
+
+  </div>
+</div>
+<!-- /CTA SECTION -->
+
+</div><!-- /container -->
+
+<footer class="footer">
+  <strong>CORPO ORGANIZADO 2.0</strong><br><br>
+  <span style="color:#aaa; font-size:11px; font-family:'Libre Baskerville',serif; font-style:italic;">Juliano Oliveira</span><br>
+  <span style="color:#666; font-size:10px;">Pós-Graduação em Biomecânica e Cinesiologia · Reabilitação Músculo-Esquelética</span><br><br>
+  Este guia é parte integrante da metodologia CO 2.0.<br>
+  Integrar com os 3 Pilares: Entender · Organizar · Fortalecer<br><br>
+  Base científica revisada até fevereiro de 2026.
+</footer>
+
+</body>
+</html>
